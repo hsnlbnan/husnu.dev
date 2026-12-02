@@ -110,6 +110,20 @@ const nextConfig = {
     ];
   },
 
+  // big-head-coach.husnu.dev için uzantılı dosyalar. Middleware'in matcher'ı
+  // noktalı yolları atladığı için bunlar burada, dosya sisteminden (public/)
+  // önce yeniden yazılır; aksi halde husnu.dev'in robots.txt'si dönerdi.
+  async rewrites() {
+    const bhcHost = [{ type: 'host', value: 'big-head-coach\\.(husnu\\.dev|localhost)' }];
+    return {
+      beforeFiles: [
+        { source: '/app-ads.txt', has: bhcHost, destination: '/bhc/app-ads' },
+        { source: '/robots.txt', has: bhcHost, destination: '/bhc/robots' },
+        { source: '/sitemap.xml', has: bhcHost, destination: '/bhc/sitemap' },
+      ],
+    };
+  },
+
   // Redirect ve rewrites için
   async redirects() {
     return [
