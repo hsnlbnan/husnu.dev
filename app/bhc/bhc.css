@@ -1,0 +1,396 @@
+/* Big Head Coach sitesi. husnu.dev'in Tailwind/globals stillerinden bağımsız. */
+
+/* Lilita One'ın oyundaki sürümü: Google Fonts sürümünde olmayan ğ Ğ ş Ş İ eklenmiş
+   (Assets/_Game/Fonts/LilitaOne-TR.ttf, SIL OFL 1.1). */
+@font-face {
+  font-family: "Lilita One";
+  src: url("/bhc/lilita-one-tr.woff2") format("woff2");
+  font-display: swap;
+}
+
+.bhc {
+  --blue: #1c46be;
+  --blue-light: #3a72f5;
+  --blue-deep: #102a80;
+  --navy: #0e1b3d;
+  --cream: #faf3e3;
+  --paper: #fffdf8;
+  --yellow: #ffd23f;
+  --pitch: #2fa35a;
+  --line: #e6dcc4;
+  --muted: #4a5578;
+  --display: "Lilita One", system-ui, sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.bhc *,
+.bhc *::before,
+.bhc *::after {
+  box-sizing: border-box;
+}
+.bhc img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.bhc a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.bhc a:hover {
+  text-decoration-thickness: 2px;
+}
+.bhc :focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.bhc-skip {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -60px;
+  background: var(--yellow);
+  color: var(--navy) !important;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  z-index: 10;
+}
+.bhc-skip:focus {
+  top: 12px;
+}
+
+/* Üst çubuk */
+.bhc-header {
+  background: var(--blue-deep);
+  color: #fff;
+}
+.bhc-nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bhc-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff !important;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+.bhc-brand img {
+  border-radius: 10px;
+}
+.bhc-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.bhc-header .bhc-links a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 2px;
+}
+.bhc-header .bhc-links a:hover {
+  color: var(--yellow);
+}
+
+/* Ana sayfa */
+.bhc-hero {
+  background: radial-gradient(120% 90% at 50% 20%, var(--blue-light) 0%, var(--blue) 50%, var(--blue-deep) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 48px 20px 56px;
+}
+.bhc-hero-in {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bhc-icon {
+  width: 168px;
+  border-radius: 38px;
+  box-shadow: 0 18px 40px rgba(8, 20, 70, 0.45);
+}
+.bhc-wordmark {
+  margin: 28px 0 0;
+  width: min(480px, 88%);
+}
+.bhc-tagline {
+  font-family: var(--display);
+  font-size: clamp(22px, 4.6vw, 30px);
+  line-height: 1.2;
+  margin: 18px 0 0;
+  color: var(--cream);
+}
+[dir="rtl"] .bhc-tagline,
+[dir="rtl"] .bhc h1,
+[dir="rtl"] .bhc h2 {
+  font-family: var(--text);
+  font-weight: 800;
+}
+.bhc-stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.bhc-store {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 150px;
+  padding: 8px 16px 9px;
+  border-radius: 12px;
+  background: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.bhc-store small {
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+[dir="rtl"] .bhc-store small {
+  text-transform: none;
+}
+
+.bhc-main {
+  padding-bottom: 32px;
+}
+.bhc-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.bhc-intro {
+  padding-top: 36px;
+}
+.bhc-lead {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.bhc-features {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.bhc-features li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+}
+.bhc-features h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+  color: var(--blue);
+}
+.bhc-features p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* Dil seçici */
+.bhc-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 8px;
+}
+.bhc-langs a {
+  text-decoration: none;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.bhc-langs a[aria-current="page"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* Belge sayfaları */
+.bhc-doc h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(34px, 7vw, 46px);
+  line-height: 1.05;
+  margin: 18px 0 6px;
+  color: var(--blue-deep);
+}
+.bhc-doc h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 36px 0 8px;
+  color: var(--blue-deep);
+  scroll-margin-top: 16px;
+}
+.bhc-doc section {
+  scroll-margin-top: 16px;
+}
+.bhc-doc p,
+.bhc-doc li {
+  max-width: 68ch;
+}
+.bhc-doc ul {
+  padding-inline-start: 22px;
+}
+.bhc-doc li + li {
+  margin-top: 6px;
+}
+.bhc-meta {
+  color: var(--muted);
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+.bhc-summary {
+  background: var(--paper);
+  border: 2px solid var(--yellow);
+  border-radius: 18px;
+  padding: 6px 22px 14px;
+}
+.bhc-summary h2 {
+  margin-top: 14px;
+}
+.bhc-toc {
+  margin: 24px 0 0;
+  font-size: 15px;
+}
+.bhc-toc ol {
+  columns: 2 220px;
+  column-gap: 24px;
+  padding-inline-start: 22px;
+  margin: 0;
+}
+.bhc-toc li {
+  break-inside: avoid;
+}
+.bhc-ext li::marker {
+  content: "↗  ";
+}
+[dir="rtl"] .bhc-ext li::marker {
+  content: "↖  ";
+}
+
+/* Destek */
+.bhc-contact {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin: 20px 0 8px;
+}
+.bhc-contact p {
+  margin: 10px 0 0;
+}
+.bhc-button {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--navy) !important;
+  text-decoration: none !important;
+  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #c9a21c;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.bhc-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #c9a21c;
+}
+.bhc-hint {
+  color: var(--muted);
+  font-size: 15px;
+}
+.bhc-faq details {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 18px;
+  margin: 10px 0;
+}
+.bhc-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 14px 0;
+  list-style-position: outside;
+}
+.bhc-faq details[open] summary {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+.bhc-faq p {
+  margin: 10px 0 14px;
+}
+
+/* Alt bilgi */
+.bhc-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.bhc-footer-in {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 22px 20px 36px;
+}
+.bhc-links-footer a {
+  color: var(--navy);
+}
+.bhc-footer p {
+  margin: 12px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bhc-button {
+    transition: none;
+  }
+}
+@media (max-width: 420px) {
+  .bhc-brand span {
+    display: none;
+  }
+}

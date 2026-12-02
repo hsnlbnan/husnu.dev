@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { defaultLocale, locales } from "@/i18n/config";
+import { BHC_HOST, BHC_PREFIX, bhcDefaultLang, isBhcLang } from "@/app/bhc/site";
 
 /**
  * "as-needed" locale prefix yönlendirmesi.
@@ -16,8 +17,58 @@ import { defaultLocale, locales } from "@/i18n/config";
 
 const PUBLIC_FILE = /\.[^/]+$/;
 
+/**
+ * big-head-coach.husnu.dev (Big Head Coach oyununun sitesi).
+ * Aynı "as-needed" düzen: İngilizce önek almaz, diğer diller /tr, /de, /ar.
+ *
+ *   /             -> app/bhc/[lang]/page.tsx           (lang = "en")
+ *   /privacy      -> app/bhc/[lang]/privacy/page.tsx   (lang = "en")
+ *   /tr/support   -> app/bhc/[lang]/support/page.tsx   (lang = "tr")
+ *   /en/privacy   -> 308 -> /privacy
+ *
+ * Yerelde denemek için: http://big-head-coach.localhost:3000
+ */
+function isBhcHost(host: string): boolean {
+  return host === BHC_HOST || host === "big-head-coach.localhost";
+}
+
+function bhcMiddleware(request: NextRequest): NextResponse {
+  const { pathname } = request.nextUrl;
+  const [, first = "", ...rest] = pathname.split("/");
+
+  if (first === bhcDefaultLang) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${rest.join("/")}`;
+    return NextResponse.redirect(url, 308);
+  }
+
+  const url = request.nextUrl.clone();
+  url.pathname = isBhcLang(first)
+    ? `${BHC_PREFIX}${pathname}`
+    : `${BHC_PREFIX}/${bhcDefaultLang}${pathname === "/" ? "" : pathname}`;
+  return NextResponse.rewrite(url);
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+
+  if (isBhcHost(host)) {
+    return bhcMiddleware(request);
+  }
+
+  // İç yol (/bhc/...) ana alan adında görünmesin: alt alan adına yönlendir.
+  // Vercel önizleme adreslerinde ise olduğu gibi açılır, böylece birleştirmeden
+  // önce sayfalar denenebilir.
+  if (pathname === BHC_PREFIX || pathname.startsWith(`${BHC_PREFIX}/`)) {
+    if (host === "husnu.dev" || host === "www.husnu.dev") {
+      const [, , lang = bhcDefaultLang, ...rest] = pathname.split("/");
+      const tail = rest.length ? `/${rest.join("/")}` : "";
+      const publicPath = lang === bhcDefaultLang ? tail || "/" : `/${lang}${tail}`;
+      return NextResponse.redirect(`https://${BHC_HOST}${publicPath}`, 308);
+    }
+    return NextResponse.next();
+  }
 
   // Varsayılan dil hiçbir zaman URL'de görünmemeli; görünürse kalıcı olarak
   // prefix'siz sürüme yönlendir.

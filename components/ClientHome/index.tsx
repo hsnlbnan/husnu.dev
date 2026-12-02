@@ -73,8 +73,9 @@ export default function ClientHome({
             pinlenen bloğunun içinde, canvas'ın altında durur: sekans sonunda
             canvas söndüğünde görünen, yerinde duran bu gerçek içeriktir. */}
         <HeroSection dict={dict}>
-          <Header locale={locale} dict={dict} />
+          {/* Header ve üst bölüm aynı yatay boşlukta (mobilde Header kenara yapışıyordu). */}
           <div className="px-4 md:px-0">
+            <Header locale={locale} dict={dict} />
             <div className="mx-auto my-4 w-full lg:container">
               <TopSection locale={locale} dict={dict} />
             </div>
@@ -94,7 +95,8 @@ export default function ClientHome({
               className="relative mt-[10vh] w-full"
               aria-label={dict.home.workAria}
             >
-              <div className="top-0 sticky flex flex-col justify-center items-center bg-black w-full min-h-screen text-white pb-12">
+              {/* Mobilde kenardan kenara (ebeveynin px-4 boşluğunu taşar). */}
+              <div className="top-0 sticky -mx-4 flex w-[calc(100%+2rem)] flex-col justify-center items-center bg-black min-h-screen text-white pb-12 md:mx-0 md:w-full">
                 {/* Section header */}
                 <div className="flex flex-col items-center mb-12 md:mb-16">
                   <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#dfff1f]/80 mb-4">
