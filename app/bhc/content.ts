@@ -53,7 +53,7 @@ const GOOGLE = {
   adCenter: "https://myadcenter.google.com",
   apple: "https://www.apple.com/legal/privacy/",
   play: "https://policies.google.com/privacy",
-  vercel: "https://vercel.com/legal/privacy-policy",
+  cloudflare: "https://www.cloudflare.com/privacypolicy/",
   kvkk: "https://www.kvkk.gov.tr",
   edpb: "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en",
 };
@@ -206,7 +206,7 @@ const en: Content = {
         id: "website",
         title: "10. This website",
         body: [
-          { p: "This website uses no cookies and no analytics. Our hosting provider (Vercel) processes standard server logs, including IP addresses, to deliver the site and keep it secure." },
+          { p: "This website uses no cookies and no analytics. It runs on our own server behind Cloudflare; Cloudflare and our server process standard request logs, including IP addresses, to deliver the site and keep it secure." },
         ],
       },
       {
@@ -411,7 +411,7 @@ const tr: Content = {
         id: "website",
         title: "10. Bu internet sitesi",
         body: [
-          { p: "Bu site çerez ya da analiz aracı kullanmaz. Barındırma sağlayıcımız (Vercel), siteyi sunmak ve güvenliğini sağlamak için IP adresleri dahil standart sunucu kayıtlarını işler." },
+          { p: "Bu site çerez ya da analiz aracı kullanmaz. Site, Cloudflare arkasındaki kendi sunucumuzda çalışır; Cloudflare ve sunucumuz, siteyi sunmak ve güvenliğini sağlamak için IP adresleri dahil standart istek kayıtlarını işler." },
         ],
       },
       {
@@ -613,7 +613,7 @@ const de: Content = {
         id: "website",
         title: "10. Diese Website",
         body: [
-          { p: "Diese Website verwendet keine Cookies und keine Analysewerkzeuge. Unser Hosting-Anbieter (Vercel) verarbeitet übliche Server-Logs einschließlich IP-Adressen, um die Website bereitzustellen und abzusichern." },
+          { p: "Diese Website verwendet keine Cookies und keine Analysewerkzeuge. Sie läuft auf unserem eigenen Server hinter Cloudflare; Cloudflare und unser Server verarbeiten übliche Anfrage-Logs einschließlich IP-Adressen, um die Website bereitzustellen und abzusichern." },
         ],
       },
       {
@@ -812,7 +812,7 @@ const ar: Content = {
         id: "website",
         title: "10. هذا الموقع",
         body: [
-          { p: "لا يستخدم هذا الموقع ملفات تعريف الارتباط ولا أدوات التحليل. يعالج مزوّد الاستضافة (Vercel) سجلات الخادم المعتادة، بما فيها عناوين IP، لتقديم الموقع والحفاظ على أمنه." },
+          { p: "لا يستخدم هذا الموقع ملفات تعريف الارتباط ولا أدوات التحليل. يعمل الموقع على خادمنا الخاص خلف Cloudflare، وتعالج Cloudflare وخادمنا سجلات الطلبات المعتادة، بما فيها عناوين IP، لتقديم الموقع والحفاظ على أمنه." },
         ],
       },
       {

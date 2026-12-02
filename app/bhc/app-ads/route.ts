@@ -5,7 +5,7 @@ import { SITE } from "../site";
  *
  * AdMob, geliştirici sitesi big-head-coach.husnu.dev olduğunda önce bu
  * adrese, sonra husnu.dev/app-ads.txt adresine bakar. Yayıncı kimliği
- * Vercel ortam değişkeninden okunur; tanımlı değilse gerçek bir 404 döner,
+ * sunucudaki ortam değişkeninden (BHC_ADMOB_PUBLISHER_ID) okunur; tanımlı değilse gerçek bir 404 döner,
  * çünkü yanlış ya da boş bir dosya, hiç dosya olmamasından daha kötüdür.
  *
  * Google'ın resmi satırı: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

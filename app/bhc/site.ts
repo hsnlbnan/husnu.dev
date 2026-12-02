@@ -47,8 +47,8 @@ export const SITE = {
   /** Politika metninin yürürlük tarihi (ISO). Metin değişince güncelle. */
   policyDate: "2026-12-02",
   /**
-   * AdMob yayıncı kimliği (pub-XXXXXXXXXXXXXXXX). Vercel'de
-   * BHC_ADMOB_PUBLISHER_ID ortam değişkeni olarak girilir; boşsa
+   * AdMob yayıncı kimliği (pub-XXXXXXXXXXXXXXXX). Sunucuda
+   * /opt/stacks/husnu-dev/.env içine BHC_ADMOB_PUBLISHER_ID olarak girilir; boşsa
    * /app-ads.txt 404 döner (yanlış bir dosya yayınlamaktan iyidir).
    */
   publisherIdEnv: "BHC_ADMOB_PUBLISHER_ID",
